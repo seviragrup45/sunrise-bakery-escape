@@ -1,0 +1,92 @@
+/* Sunrise Bakery — warm cream, teal and oven-orange, big readable type. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #2b1a12;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #fff7e8;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage { width: 1280px; max-width: 100vw; background: #3a2417; }
+#topbar {
+  height: 56px; display: flex; align-items: center; gap: 14px;
+  padding: 0 16px; background: linear-gradient(#5a3a20, #472c16);
+  border-bottom: 4px solid #ffb340;
+}
+#title { font-size: 27px; font-weight: 900; letter-spacing: 1px; color: #ffd97a; white-space: nowrap; }
+#title span { font-size: 15px; font-weight: 700; color: #ffe9bd; letter-spacing: 0; }
+#locks { display: flex; gap: 8px; margin-left: auto; }
+.lockchip {
+  font-size: 15px; font-weight: 900; padding: 6px 12px; border-radius: 999px;
+  background: #2b1a12; color: #c9a87c; border: 2px solid #8a6238;
+}
+.lockchip.done { background: #1d7a5f; color: #eafff5; border-color: #7be3bb; }
+#timer { font-size: 26px; font-weight: 900; color: #fff; min-width: 82px; text-align: center;
+  background: #2b1a12; border: 2px solid #8a6238; border-radius: 10px; padding: 2px 6px; }
+button {
+  font: inherit; font-weight: 900; cursor: pointer; border-radius: 10px;
+  border: 3px solid #2b1a12; background: #ffb340; color: #3a1e05;
+  padding: 7px 14px; font-size: 15px; box-shadow: 0 3px 0 #2b1a12;
+}
+button:hover:not(:disabled) { background: #ffc766; }
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #2b1a12; }
+button:disabled { background: #7a6a58; color: #d8cbb8; cursor: not-allowed; box-shadow: none; }
+
+#roomWrap { position: relative; width: 1280px; height: 560px; }
+#room { display: block; width: 1280px; height: 560px; cursor: pointer; }
+#room.shake { animation: shake .38s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 55%{transform:translateX(6px)} 80%{transform:translateX(-3px)} }
+
+.panel {
+  position: absolute; top: 104px; right: 330px; width: 300px;
+  background: #fff3d9; color: #3a2410; border: 5px solid #2b1a12; border-radius: 18px;
+  padding: 16px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,.45); z-index: 5;
+}
+.panel h2 { font-size: 26px; letter-spacing: 1px; color: #0f5f56; }
+.panelHint { font-size: 16px; font-weight: 700; margin: 4px 0 10px; }
+.hidden { display: none !important; }
+#keypadDisplay {
+  font-size: 44px; font-weight: 900; letter-spacing: 8px; background: #123c36; color: #8ff5c8;
+  border-radius: 12px; padding: 4px 0 8px; margin-bottom: 12px; border: 3px solid #2b1a12;
+}
+#keypadGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+#keypadGrid button { font-size: 27px; padding: 9px 0; background: #0f766e; color: #fff; }
+#keypadGrid button:hover { background: #14a08f; }
+#dialReadout { font-size: 58px; font-weight: 900; color: #c2410c; line-height: 1; }
+#dialBar { position: relative; height: 22px; background: linear-gradient(90deg,#38bdf8,#facc15,#f97316,#dc2626);
+  border: 3px solid #2b1a12; border-radius: 999px; margin: 14px 2px; }
+#dialNeedle { position: absolute; top: -7px; width: 8px; height: 30px; background: #2b1a12; border-radius: 4px; }
+#dialTarget { position: absolute; top: -11px; width: 4px; height: 38px; background: #fff; outline: 2px solid #2b1a12; }
+.dialBtns { display: flex; gap: 10px; margin-bottom: 10px; }
+.dialBtns button { flex: 1; font-size: 20px; padding: 10px 0; }
+#dialOpen { width: 100%; background: #f97316; color: #fff; font-size: 19px; padding: 11px 0; margin-bottom: 9px; }
+#dialClose, #keypadClose { width: 100%; }
+
+#winPanel {
+  position: absolute; inset: 92px 340px auto 340px; z-index: 6; text-align: center;
+  background: rgba(255,243,217,.97); color: #3a2410; border: 6px solid #ffb340;
+  border-radius: 24px; padding: 22px 26px 26px; box-shadow: 0 18px 44px rgba(0,0,0,.5);
+}
+#winSun { font-size: 74px; line-height: 1; color: #f59e0b; }
+#winPanel h2 { font-size: 38px; color: #0f5f56; margin: 6px 0; }
+#winPanel p { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+#playAgainBtn { font-size: 20px; padding: 11px 30px; }
+
+#bottombar {
+  height: 92px; display: flex; align-items: center; gap: 16px; padding: 8px 16px;
+  background: linear-gradient(#472c16, #38220f); border-top: 4px solid #ffb340;
+}
+#inventoryLabel { font-size: 14px; font-weight: 900; letter-spacing: 2px; color: #ffd97a; margin-bottom: 4px; }
+#inventory { display: flex; gap: 9px; }
+.slot {
+  width: 76px; height: 56px; border: 3px dashed #8a6238; border-radius: 12px;
+  background: #2b1a12; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #c9a87c; text-align: center; line-height: 1.15;
+}
+.slot.full { border-style: solid; border-color: #ffb340; background: #fff3d9; color: #7c2d12; }
+.slot .icon { font-size: 26px; line-height: 1; }
+.slot.pop { animation: pop .45s; }
+@keyframes pop { 0%{transform:scale(.7)} 55%{transform:scale(1.16)} 100%{transform:scale(1)} }
+#message { flex: 1; font-size: 21px; font-weight: 800; line-height: 1.3; color: #fff7e8; }
+#hintBtn { font-size: 19px; padding: 12px 22px; }
+#keysHelp { text-align: center; font-size: 13px; font-weight: 700; color: #c9a87c; padding: 3px 0 5px; background: #38220f; }
