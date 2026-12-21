@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise Bakery — Escape Room</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="title">☀ SUNRISE BAKERY <span>escape before the first bake</span></div>
+    <div id="locks" aria-label="Locks opened">
+      <span class="lockchip" id="chip-keypad">1 KEYPAD</span>
+      <span class="lockchip" id="chip-oven">2 OVEN DIAL</span>
+      <span class="lockchip" id="chip-door">3 SUN DOOR</span>
+    </div>
+    <div id="timer">00:00</div>
+    <button id="soundBtn" type="button" title="Sound on/off">SOUND ON</button>
+    <button id="restartBtn" type="button" title="Restart (R)">RESTART</button>
+  </header>
+
+  <section id="roomWrap">
+    <canvas id="room" width="1280" height="560" aria-label="One bakery room: pantry with keypad, oven with dial, sunrise order board, and a locked exit door"></canvas>
+
+    <div id="keypadPanel" class="panel hidden" role="dialog" aria-label="Pantry keypad">
+      <h2>PANTRY KEYPAD</h2>
+      <p class="panelHint">Three digits. The morning order knows.</p>
+      <div id="keypadDisplay">_ _ _</div>
+      <div id="keypadGrid"></div>
+      <button id="keypadClose" type="button">STEP BACK</button>
+    </div>
+
+    <div id="dialPanel" class="panel hidden" role="dialog" aria-label="Oven dial">
+      <h2>OVEN DIAL</h2>
+      <p class="panelHint">Turn the brass crank. Bake at the recipe heat.</p>
+      <div id="dialReadout">90°</div>
+      <div id="dialBar"><div id="dialNeedle"></div><div id="dialTarget"></div></div>
+      <div class="dialBtns">
+        <button id="dialDown" type="button">◀ −15°</button>
+        <button id="dialUp" type="button">+15° ▶</button>
+      </div>
+      <button id="dialOpen" type="button">PULL THE OVEN OPEN</button>
+      <button id="dialClose" type="button">STEP BACK</button>
+    </div>
+
+    <div id="winPanel" class="hidden" role="dialog" aria-label="You escaped">
+      <div id="winSun">☀</div>
+      <h2>YOU ESCAPED AT SUNRISE!</h2>
+      <p id="winText">The first bake is saved.</p>
+      <button id="playAgainBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <div id="inventoryBox">
+      <div id="inventoryLabel">INVENTORY</div>
+      <div id="inventory"></div>
+    </div>
+    <div id="message" role="status">Locked in the bakery at 4:17. Count the sunrise order, crack the pantry, wake the oven, open the sun door.</div>
+    <button id="hintBtn" type="button" disabled>HINT</button>
+  </footer>
+  <div id="keysHelp">Click the room · keys 1 board · 2 pantry · 3 oven · 4 door · 5 recipe · H hint · R restart</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
